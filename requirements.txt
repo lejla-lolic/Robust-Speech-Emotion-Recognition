@@ -1,0 +1,9 @@
+# Iste verzije kao na Colabu (Python 3.13)
+scikit-learn==1.6.1
+librosa==0.11.0
+numpy==2.4.6
+# Ostalo za aplikaciju
+streamlit==1.69.0
+pandas
+soundfile
+joblib
