@@ -28,24 +28,45 @@ Our main metrics are macro-F1, per-class F1 and confusion matrices.
 ## Results
 | Model | Features | CV macro-F1 | Validation macro-F1 | Test macro-F1 |
 | --- | --- | --- | --- | --- |
-| Majority class | none | - | - | - |
-| MFCC + SVM | 40 MFCC | - | - | - |
-| SVM (tuned) | 127 | - | - | - |
-| Random Forest (tuned) | 127 | - | - | - |
-| XGBoost (tuned) | 127 | - | - | - |
-| SVM | 128 mel summaries | - | - | - |
-| CNN | log-mel spectrograms | - | - | - |
+| Majority class | none | - | 0.049 | - |
+| MFCC + SVM | 40 MFCC | - | 0.517 | - |
+| SVM (tuned) | 127 acoustic | 0.521 | 0.544 | 0.580 |
+| Random Forest (tuned) | 127 acoustic | 0.490 | 0.471 | - |
+| XGBoost (tuned) | 127 acoustic | 0.519 | 0.533 | - |
+| SVM | 128 mel summaries | 0.466 | 0.481 | - |
+| CNN | log-mel spectrograms | - | 0.437 | 0.461 |
+
+Dashes mean that the score was not computed. Test scores are reported only for the selected model and for the CNN extension. 
 
 ## Key findings
+- The tuned SVM was selected, with 0.580 macro-F1 and 0.608 PR-AUC on unseen test speakers.
+- A random split scored 0.590 against 0.556 for a speaker-independent split (5-fold CV), so random splitting overstates performance on new speakers.
+- White noise at 20 dB SNR reduced macro-F1 on unseen speakers from 0.582 to 0.337.
+- Cross-corpus transfer to RAVDESS failed (0.051): the model predicted "happy" for every clip.
 
 ## Repository structure
+| file | content |
+| --- | --- |
+| 01_data_and_split | metadata loading, label mapping, ethics notes, and speaker-independent split generation |
+| 02_feature_analysis | MFCC, pitch, energy, and spectral feature inspection |
+| 03_models | majority-class baseline, SVM, Random Forest and XGBoost on saved features |
+| 04_tuning_and_evaluation | hyperparameter tuning, mel comparisons, test-set evaluation, demo model export |
+| 05_robustness_and_cross_corpus | noise robustness checks and cross-corpus evaluation on RAVDESS |
+| 06_cnn | GPU-based CNN training on log-mel spectrograms |
+| ser/ | shared Python modules |
 
 ## Setup
+The notebooks are written for Google Colab. Save the `MLST project` and `MLST_features` folders to "My Drive". Dependencies are listed in `requirements.txt`.
 
 ## Reproducibility 
+Run notebooks 01 to 06 in order. Audio is downloaded automatically when needed. The split is saved in `split_protocol.json` (seed 42). Notebook 06 needs a GPU runtime. Small run-to-run differences are possible.
 
 ## Demo
 
 ## Limitations and ethics
+Both datasets contain acted English speech, so results may not carry over to real conversations. Performance was not evaluated by gender, age or ethnicity. The model is very sensitive to noise and is a research prototype, not suitable for decisions about people.
 
 ## Authors
+- Čivić Amina
+- Lolić Lejla
+- Popović Matea 
