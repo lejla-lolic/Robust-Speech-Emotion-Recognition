@@ -62,6 +62,11 @@ The notebooks are written for Google Colab. Save the `MLST project` and `MLST_fe
 Run notebooks 01 to 06 in order. Audio is downloaded automatically when needed. The split is saved in `split_protocol.json` (seed 42). Notebook 06 needs a GPU runtime. Small run-to-run differences are possible.
 
 ## Demo
+The app estimates six emotions from a person's voice: angry, disgust, fearful, happy, neutral and sad. 
+Click **Record** to record your voice (up to 30 seconds), or **Upload** to choose an audio file from your device (up to 20 MB). "Soundwaves" move inside the circle while the sound is recorded and processed, and then the emotions appear with their percentages.
+The GUI is written in HTML, CSS and JavaScript (`ui/index.html`) and connected to the Python code through a Streamlit component in `app.py`. The GUI sends the audio to Python, where `features.py` uses the librosa library to compute 127 audio features (MFCCs, pitch, energy and spectral features). `predict.py` passes them to an SVM model (`svm_demo.joblib`), trained in Google Colab, and returns the percentages to the GUI.
+The code is hosted on GitHub and the app is deployed on Streamlit Community Cloud, so it opens in a browser with no installation.
+App: https://emotionapp.streamlit.app/
 
 ## Limitations and ethics
 Both datasets contain acted English speech, so results may not carry over to real conversations. Performance was not evaluated by gender, age or ethnicity. The model is very sensitive to noise and is a research prototype, not suitable for decisions about people.
