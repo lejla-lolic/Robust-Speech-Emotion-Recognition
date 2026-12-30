@@ -35,6 +35,7 @@ Our main metrics are macro-F1, per-class F1 and confusion matrices.
 | XGBoost (tuned) | 127 acoustic | 0.519 | 0.533 | - |
 | SVM | 128 mel summaries | 0.466 | 0.481 | - |
 | CNN | log-mel spectrograms | - | 0.437 | 0.461 |
+| CNN (tuned) | log-mel spectrograms | 0.549 | 0.525 | 0.520 |
 
 Dashes mean that the score was not computed. Test scores are reported only for the selected model and for the CNN extension. 
 
